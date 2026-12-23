@@ -1,0 +1,73 @@
+<!doctype html>
+<!--
+  Page de révision : navigation à quatre niveaux.
+  Niveau 1 : la grille des matières (rendue par revision.js).
+  Niveau 2 : le choix Quiz ou TD pour une matière.
+  Niveau 3 : la liste des modules d'une matière.
+  Niveau 4 : le quiz ou le TD existant (quiz.html / td.html), ouvert par un lien.
+
+  Pourquoi le HTML est presque vide : la page est maintenant pilotée par
+  l'adresse (#/matiere/algorithmique/quiz). revision.js dessine le bon niveau
+  à partir de /api/revision, qui ne renvoie que des titres et des états.
+  Le contrôle d'accès réel reste sur le serveur, jamais dans ce fichier.
+-->
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Révision | Révision P13 IDA</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- En-tête commun rempli par script.js (logo + menu + session) -->
+    <header id="site-header"></header>
+
+    <main class="revision-page">
+      <!--
+        Fil d'Ariane : il est recréé à chaque changement de niveau par
+        revision.js grâce à construireFilAriane() (définie dans script.js).
+        On utilise role="navigation" plutôt que <nav> pour ne pas hériter du
+        style de la barre de menu principale (qui est aussi un <nav>).
+      -->
+      <div
+        id="fil-ariane"
+        class="fil-ariane"
+        role="navigation"
+        aria-label="Fil d'Ariane"
+      ></div>
+
+      <!--
+        Zone unique de contenu. aria-live="polite" prévient les lecteurs
+        d'écran que le contenu change quand on navigue entre les niveaux.
+      -->
+      <div id="zone-revision" class="zone-revision" aria-live="polite">
+        <p class="chargement-revision">Chargement des matières…</p>
+      </div>
+
+      <noscript>
+        <p class="message-erreur">
+          Cette page a besoin de JavaScript pour afficher les matières et les
+          modules. Activez JavaScript dans votre navigateur.
+        </p>
+      </noscript>
+    </main>
+
+    <!--
+      Fiche de progression : une seule boîte pour toutes les cartes. Le bouton
+      de chaque carte la remplit avec la matière choisie. <dialog> apporte
+      nativement le fond bloquant, le focus piégé et la fermeture par Échap.
+    -->
+    <dialog
+      id="fiche-progression"
+      class="fiche-progression"
+      aria-labelledby="fiche-progression-titre"
+    ></dialog>
+
+    <!-- Pied de page commun rempli par script.js -->
+    <footer id="site-footer"></footer>
+
+    <!-- script.js fournit le menu et les fonctions communes, puis revision.js -->
+    <script src="script.js" defer></script>
+    <script src="revision.js" defer></script>
+  </body>
+</html>

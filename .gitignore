@@ -1,0 +1,20 @@
+# Dépendances installées par npm : elles se régénèrent avec npm install.
+node_modules/
+
+# Secrets : le fichier .env contient la clé de session, il ne doit jamais être versionné.
+.env
+
+# Base de données locale, sauvegardes et fichiers temporaires SQLite :
+# données personnelles des étudiants, jamais de commit.
+donnees/
+sauvegardes-bd/
+*.db
+*.db-shm
+*.db-wal
+
+# Fichiers de journal générés en cas d'erreur npm.
+npm-debug.log*
+
+
+Revision-P13-IDA/
+R-vision-P13-IDA/

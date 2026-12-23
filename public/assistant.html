@@ -1,0 +1,95 @@
+<!doctype html>
+<!-- Page de l'assistant de révision : interface de discussion connectée au backend -->
+<html lang="fr">
+  <!-- En-tête : métadonnées, titre de l'onglet et feuille de style commune -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Assistant de révision | Révision P13 IDA</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- En-tête commun : script.js remplit ce conteneur avec le logo et le menu -->
+    <header id="site-header"></header>
+
+    <!-- Contenu principal : fenêtre de discussion connectée à l'assistant via le backend -->
+    <main class="chat-page">
+      <!-- Introduction courte : visible avant la première question, masquée dès l'envoi.
+           Pourquoi un id : le JavaScript la cache au premier message pour libérer la place. -->
+      <div class="terms-header" id="assistant-intro">
+        <h1>Assistant de révision</h1>
+        <p>
+          Posez vos questions sur les cours de la promotion P13 IDA.
+        </p>
+      </div>
+
+      <!-- Fenêtre de discussion : elle contient le message d'accueil, puis les
+           vrais messages envoyés à l'assistant et ses réponses. -->
+      <div class="chat-window">
+        <!-- Bandeau du haut : avatar, nom de l'assistant et badge de disponibilité -->
+        <div class="chat-window-head">
+          <span class="chat-avatar" aria-hidden="true">IA</span>
+          <div class="chat-titre">
+            <h2>Assistant IDA P13</h2>
+            <p>Questions, explications et reprises de cours</p>
+          </div>
+          <span class="chat-badge" id="assistant-badge">Assistant</span>
+        </div>
+
+        <!-- Zone des messages : commence par le seul message d'accueil de l'assistant.
+             role="log" indique aux lecteurs d'écran qu'il s'agit d'un fil de discussion. -->
+        <div
+          class="chat-messages"
+          id="assistant-messages"
+          role="log"
+          aria-label="Messages de l'assistant de révision"
+          aria-live="polite"
+        >
+          <article class="chat-message chat-message--assistant">
+            <span class="chat-auteur">Assistant</span>
+            <p>
+              Bonjour ! Je pourrai vous expliquer une notion, vous donner un
+              exemple ou vous aider à préparer un quiz.
+            </p>
+          </article>
+        </div>
+
+        <p id="assistant-etat" class="message-erreur" aria-live="polite"></p>
+
+        <!-- Zone de saisie connectée au backend de l'assistant. -->
+        <form class="chat-compose" id="formulaire-assistant" aria-label="Demander une fiche de révision">
+          <input
+            id="sujet-assistant"
+            name="subject"
+            type="text"
+            maxlength="300"
+            aria-label="Sujet de révision"
+            placeholder="Écrivez le sujet à réviser…"
+            autocomplete="off"
+            required
+          />
+          <button id="bouton-assistant" type="submit">Envoyer</button>
+        </form>
+      </div>
+
+      <!-- Encadré : rappel des limites prévues par le cahier des charges.
+           Ces chiffres sont ceux des conditions d'utilisation. -->
+     
+    </main>
+
+    <!-- Pied de page commun : script.js remplit ce conteneur -->
+    <footer id="site-footer"></footer>
+    <!-- Script commun chargé après l'analyse du document (attribut defer) -->
+    <script src="script.js" defer></script>
+    <!-- Bibliothèques chargées depuis NOTRE serveur (dossier public/vendor), pas depuis un CDN.
+         Pourquoi : pas de dépendance à un site tiers, fonctionnement même sans Internet,
+         et version contrôlée par nous (pas de changement surprise). -->
+    <script src="vendor/purify.min.js" defer></script>
+    <script src="vendor/marked.umd.js" defer></script>
+    <!-- Module de rendu Markdown -> HTML sûr (utilise marked + DOMPurify). -->
+    <script src="assistant-rendu.js" defer></script>
+    <!-- Aide UI : masque l'introduction dès le premier message envoyé. -->
+    <script src="assistant-ui.js" defer></script>
+    <script src="assistant.js" defer></script>
+  </body>
+</html>

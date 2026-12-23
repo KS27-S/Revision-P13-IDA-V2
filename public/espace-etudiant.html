@@ -1,0 +1,82 @@
+<!doctype html>
+<!-- Espace étudiant : maquette statique du tableau de bord personnel -->
+<html lang="fr">
+  <!-- En-tête : métadonnées, titre de l'onglet et feuille de style commune -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Espace étudiant | Révision P13 IDA</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- En-tête commun : script.js remplit ce conteneur avec le logo et le menu -->
+    <header id="site-header"></header>
+
+    <!-- Contenu principal : toutes les valeurs sont des exemples, à remplacer
+         par les données du compte quand le backend existera. -->
+    <main class="espace-page">
+      <div class="terms-header">
+        <h1>Espace étudiant</h1>
+        <p>
+          Bienvenue dans votre espace ! Retrouvez votre progression, vos points,
+          votre classement et votre abonnement. 
+        </p>
+      </div>
+
+      <!-- Grille de panneaux : elle se réorganise toute seule sur petit écran. -->
+      <div class="espace-grille">
+        <!-- Progression par matière : espace-etudiant.js remplace ce contenu
+             par la réponse de /api/progression. La variable --progression de
+             chaque ligne vient du serveur. -->
+        <section class="panneau">
+          <h2>Ma progression</h2>
+          <div id="progression-matieres">
+            <p>Chargement de votre progression…</p>
+          </div>
+        </section>
+
+        <!-- Points : un seul chiffre bien visible, avec la règle rappelée en
+             petites lettres (les points seront calculés côté serveur). -->
+        <section class="panneau">
+          <h2>Mes points</h2>
+          <p class="points-valeur">245 pts</p>
+          <p class="points-legende">
+            Quiz validés, scores obtenus, TD rendus et rappels terminés. Chaque
+            module ne rapporte des points qu'une fois, sur le meilleur score.
+          </p>
+        </section>
+
+        <!-- Classement : prénom ou pseudo seulement, jamais le numéro WhatsApp. -->
+        <section class="panneau">
+          <h2>Classement général</h2>
+          <ol class="classement-liste">
+            <li><span>1. Amina</span><span>612 pts</span></li>
+            <li><span>2. Ibrahim</span><span>540 pts</span></li>
+            <li><span>3. Chloé</span><span>388 pts</span></li>
+            <li class="moi"><span>4. Vous</span><span>245 pts</span></li>
+            <li><span>5. Yassine</span><span>198 pts</span></li>
+          </ol>
+        </section>
+
+        <!-- Abonnement : l'offre en cours et ce qu'elle donne accès. -->
+        <section class="panneau">
+          <h2>Mon abonnement</h2>
+          <!-- espace-etudiant.js remplace ce contenu par les données du serveur. -->
+          <div class="abonnement-offre" id="abonnement-contenu">
+            <p>Chargement de votre abonnement…</p>
+          </div>
+          <p class="points-legende">
+            Le détail des offres et des règles est indiqué dans les
+            <a href="index.html">conditions d'utilisation</a>.
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <!-- Pied de page commun : script.js remplit ce conteneur -->
+    <footer id="site-footer"></footer>
+    <!-- Script commun, puis script qui charge « Mon abonnement » depuis l'API -->
+    <script src="script.js" defer></script>
+    <script src="espace-etudiant.js" defer></script>
+  </body>
+</html>

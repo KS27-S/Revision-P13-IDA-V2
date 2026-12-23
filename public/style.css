@@ -1,0 +1,2727 @@
+/* Variables de couleurs utilisées dans toute la feuille de style */
+:root {
+  --color-black: #000000;
+  --color-near-black: #080808;
+  --color-primary: #0788d9;
+  --color-white: #ffffff;
+  --color-blue-dark: #204050;
+  --color-orange: #e08020;
+  --color-green: #10a040;
+  --color-soft-blue: #eaf6ff;
+}
+
+/* Styles de base : marges, police et couleur du texte */
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-black);
+}
+/* L'en-tête reste visible quand on fait défiler la page. */
+#site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+/* Barre de navigation : identité à gauche, liens à droite. Le fond clair, le
+   filet bas et l'ombre douce remplacent l'ancien bandeau bleu plat. */
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 50px;
+  padding: 10px clamp(16px, 4vw, 40px);
+  background: var(--color-white);
+  border-bottom: 1px solid #d8ecfa;
+  box-shadow: 0 6px 20px rgba(32, 64, 80, 0.07);
+}
+/* Logo UNCHK : un anneau bleu discret remplace l'ancienne bordure noire. */
+nav img {
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 3px rgba(7, 136, 217, 0.14),
+    0 4px 10px rgba(32, 64, 80, 0.12);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+nav img:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 4px rgba(7, 136, 217, 0.2),
+    0 6px 14px rgba(32, 64, 80, 0.16);
+}
+nav ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+/* Liens et bouton de déconnexion partagent la même base : zone de clic
+   confortable, typographie resserrée et survol en bleu clair. */
+nav a,
+nav .lien-menu {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 20px;
+  padding: 8px 13px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--color-blue-dark);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease,
+    box-shadow 0.2s ease, transform 0.2s ease;
+}
+/* Petit trait animé au survol : plus lisible qu'un simple changement de fond. */
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 13px;
+  right: 13px;
+  bottom: 6px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-primary);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.2s ease;
+}
+nav a:hover,
+nav a:focus-visible,
+nav .lien-menu:hover,
+nav .lien-menu:focus-visible {
+  color: var(--color-primary);
+  background: var(--color-soft-blue);
+}
+nav a:hover::after,
+nav a:focus-visible::after {
+  transform: scaleX(1);
+}
+/* La page en cours garde un fond plein et le trait orange d'origine. */
+nav a.actif {
+  color: var(--color-white);
+  background: linear-gradient(
+    135deg,
+    var(--color-primary),
+    var(--color-blue-dark)
+  );
+  box-shadow: inset 0 -3px 0 var(--color-orange),
+    0 4px 12px rgba(7, 136, 217, 0.22);
+}
+nav a.actif::after {
+  display: none;
+}
+/* Zone "compte" : un séparateur fin et un léger décalage rendent les actions
+   liées au profil immédiatement identifiables. */
+nav .session-debut {
+  margin-left: 10px;
+  padding-left: 18px;
+  border-left: 1px solid #d8ecfa;
+}
+nav .lien-inscription a {
+  background: var(--color-primary);
+  color: var(--color-white);
+  box-shadow: 0 4px 12px rgba(7, 136, 217, 0.25);
+}
+nav .lien-inscription a::after {
+  display: none;
+}
+nav .lien-inscription a:hover,
+nav .lien-inscription a:focus-visible {
+  background: var(--color-blue-dark);
+  color: var(--color-white);
+}
+nav .lien-inscription a.actif {
+  box-shadow: inset 0 -3px 0 var(--color-orange),
+    0 4px 12px rgba(7, 136, 217, 0.25);
+}
+
+/* Bouton du menu mobile : trois barres en CSS, animées en croix à l'ouverture. */
+.menu-burger {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 40px;
+  padding: 9px;
+  border: 1px solid #d8ecfa;
+  border-radius: 12px;
+  background: var(--color-soft-blue);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.menu-burger:hover {
+  background: #d9efff;
+  border-color: var(--color-primary);
+}
+.menu-burger span {
+  display: block;
+  width: 100%;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--color-blue-dark);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+nav.menu-ouvert .menu-burger span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+nav.menu-ouvert .menu-burger span:nth-child(2) {
+  opacity: 0;
+}
+nav.menu-ouvert .menu-burger span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+.menu-burger:focus-visible {
+  outline: 3px solid var(--color-orange);
+  outline-offset: 2px;
+}
+/* Sur écran moyen, le menu se replie pour garder tous les liens lisibles. */
+@media (max-width: 1100px) {
+  nav {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  nav ul {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    margin-top: 2px;
+    padding-top: 12px;
+    border-top: 1px solid #d8ecfa;
+  }
+  nav.menu-ouvert ul {
+    display: flex;
+  }
+  nav a,
+  nav .lien-menu {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  nav .session-debut {
+    margin: 8px 0 0;
+    padding: 12px 0 0;
+    border-left: 0;
+    border-top: 1px solid #d8ecfa;
+  }
+  .menu-burger {
+    display: flex;
+  }
+}
+/* Titre principal commun aux pages */
+h1 {
+  font-size: 36px;
+  margin-bottom: 20px;
+  font-weight: 600;
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: center;
+  text-decoration: underline;
+}
+/* Contenu principal et sections des pages de révision */
+main {
+  padding: 20px;
+}
+section {
+  padding: 20px;
+}
+section button {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  border: none;
+  padding: 10px 20px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+section button:hover {
+  background-color: var(--color-primary);
+  color: var(--color-black);
+}
+section h1 {
+  font-size: 36px;
+}
+section p {
+  font-size: 18px;
+}
+section ul {
+  list-style-type: none;
+}
+section li {
+  margin-top: 15px;
+}
+/* Logo Dijadev affiché dans le pied de page */
+.logo-dijadev {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+}
+/* Boutons génériques (classe utilitaire .btn) */
+.btn {
+  width: auto;
+  height: auto;
+  border-radius: 40px;
+  background-color: var(--color-primary);
+  font-size: medium;
+}
+.btn:hover {
+  transition: 0.2s ease;
+  background-color: var(--color-white);
+  color: var(--color-black);
+}
+
+/* Rappels de cours : conteneurs, panneaux repliables et extraits de code */
+.rappel {
+  margin: 28px 0;
+}
+.rappel h4 {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  width: fit-content;
+  min-width: 220px;
+  max-width: 100%;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 1px solid #056aa8;
+  margin: 0 0 10px;
+  font-size: 1.1rem;
+}
+.rappel details {
+  border: 1px solid #cfe3f3;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(7, 136, 217, 0.08);
+  overflow: hidden;
+}
+.rappel summary {
+  cursor: pointer;
+  padding: 14px 18px;
+  font-weight: 600;
+  font-size: 1.05rem;
+  background: linear-gradient(180deg, #f5fbff 0%, #eaf6ff 100%);
+  color: #043a59;
+  list-style: none;
+}
+.rappel summary::-webkit-details-marker {
+  display: none;
+}
+.rappel summary::before {
+  content: "▸";
+  display: inline-block;
+  margin-right: 10px;
+  color: var(--color-primary);
+  font-size: 0.95rem;
+  transition: transform 0.2s ease;
+}
+.rappel details[open] summary {
+  border-bottom: 1px solid #cfe3f3;
+}
+.rappel details[open] summary::before {
+  transform: rotate(90deg);
+}
+.rappel details > .rappel {
+  margin: 0;
+  padding: 20px 22px;
+}
+.rappel h3 {
+  margin: 1.4em 0 0.5em;
+  color: #056aa8;
+  font-size: 1.2rem;
+}
+.rappel p,
+.rappel li {
+  line-height: 1.65;
+}
+.rappel ul,
+.rappel ol {
+  padding-left: 1.4em;
+}
+.rappel pre {
+  background: #0f172a;
+  color: #e5e7eb;
+  padding: 14px 16px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 14px 0;
+  line-height: 1.5;
+}
+.rappel code {
+  font-family: Consolas, "Courier New", monospace;
+}
+.rappel :not(pre) > code {
+  background: #edf7ff;
+  color: #063b57;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.95em;
+}
+.rappel blockquote {
+  margin: 16px 0;
+  padding: 12px 16px;
+  border-left: 4px solid #f59e0b;
+  background: #fff8e8;
+  border-radius: 6px;
+  color: #3f2d00;
+}
+
+/* Tableaux des rappels de cours */
+.rappel table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 16px 0 20px;
+  font-size: 0.98rem;
+  background: #fff;
+  border: 1px solid #cfe3f3;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+.rappel thead th {
+  background: var(--color-primary);
+  color: #fff;
+  text-align: left;
+  font-weight: 700;
+  padding: 13px 14px;
+  border-bottom: 1px solid #0673b8;
+}
+.rappel th,
+.rappel td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #e3eef8;
+  vertical-align: top;
+}
+.rappel tbody tr:nth-child(even) {
+  background: #f7fbff;
+}
+.rappel tbody tr:hover {
+  background: #eaf5ff;
+}
+.rappel tbody tr:last-child td {
+  border-bottom: none;
+}
+.rappel th:first-child,
+.rappel td:first-child {
+  font-weight: 600;
+  color: #03324d;
+}
+
+/* Pied de page : logo et mentions légales centrés */
+footer {
+  background-color: var(--color-primary);
+  color: var(--color-black);
+  padding: 10px 30px;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* Le pied de page peut contenir le logo et une phrase sur deux lignes sur mobile. */
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+/* Lien vers les conditions, ajouté lui aussi par script.js. */
+footer a {
+  color: var(--color-black);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+footer a:hover,
+footer a.actif {
+  color: var(--color-white);
+}
+
+/* Page des conditions d'utilisation : bannière, articles et bouton d'acceptation */
+.terms-page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 36px 20px 64px;
+}
+.terms-header {
+  position: relative;
+  overflow: hidden;
+  padding: 32px 34px;
+  border-radius: 22px;
+  background: linear-gradient(
+    135deg,
+    var(--color-blue-dark) 0%,
+    var(--color-primary) 60%,
+    #0b9fd6 100%
+  );
+  box-shadow: 0 18px 40px rgba(7, 136, 217, 0.22);
+}
+.terms-header::after {
+  content: "";
+  position: absolute;
+  top: -110px;
+  right: -70px;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(224, 128, 32, 0.65),
+    rgba(224, 128, 32, 0) 70%
+  );
+}
+.terms-kicker {
+  position: relative;
+  margin: 0 0 12px;
+  color: #bfe9ff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.terms-header h1 {
+  position: relative;
+  margin: 0;
+  color: var(--color-white);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  line-height: 1.2;
+  text-decoration: none;
+}
+.terms-intro {
+  position: relative;
+  max-width: 70ch;
+  margin: 16px 0 0;
+  color: #eaf7ff;
+  line-height: 1.7;
+}
+.terms-article {
+  margin-top: 22px;
+  padding: 24px 28px;
+  border: 1px solid #d8ecfa;
+  border-left: 5px solid var(--color-primary);
+  border-radius: 16px;
+  background: var(--color-white);
+  box-shadow: 0 6px 18px rgba(32, 64, 80, 0.06);
+}
+.terms-article-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+.terms-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 46px;
+  height: 46px;
+  padding: 0 8px;
+  border-radius: 12px;
+  background: linear-gradient(
+    135deg,
+    var(--color-primary),
+    var(--color-blue-dark)
+  );
+  color: var(--color-white);
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+.terms-article h2 {
+  margin: 0;
+  color: var(--color-blue-dark);
+  font-size: 1.25rem;
+}
+.terms-article p {
+  margin: 0 0 12px;
+  line-height: 1.75;
+}
+.terms-article p:last-child {
+  margin-bottom: 0;
+}
+.terms-note {
+  margin-top: 18px;
+  padding: 16px 20px;
+  border: 1px solid #f4d6ab;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #fffaf2 0%, #fff5e6 100%);
+}
+.terms-note-title {
+  margin: 0 0 8px;
+  color: #a85a0b;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.terms-note ul {
+  margin: 0;
+  padding-left: 20px;
+  list-style-type: disc;
+}
+.terms-note li {
+  margin-top: 8px;
+  line-height: 1.6;
+}
+.terms-note li::marker {
+  color: var(--color-orange);
+}
+.terms-accept {
+  margin-top: 30px;
+  padding: 28px;
+  border: 1px solid #cfe8f8;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #f2fbff 0%, #eaf6ff 55%, #f0fff6 100%);
+  text-align: center;
+}
+.terms-accept p {
+  max-width: 70ch;
+  margin: 0 auto 20px;
+  color: var(--color-blue-dark);
+  font-weight: 600;
+  line-height: 1.7;
+}
+.accept-button {
+  padding: 16px 28px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    120deg,
+    var(--color-primary) 0%,
+    var(--color-green) 100%
+  );
+  box-shadow: 0 10px 24px rgba(7, 136, 217, 0.28);
+  color: var(--color-white);
+  font-size: 1rem;
+  cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    filter 0.25s ease;
+}
+.accept-button:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.08);
+  box-shadow: 0 16px 30px rgba(16, 160, 64, 0.3);
+}
+.accept-button:active {
+  transform: translateY(0);
+}
+.accept-button:focus-visible,
+.welcome-link:focus-visible {
+  outline: 3px solid var(--color-orange);
+  outline-offset: 3px;
+}
+.accept-button strong {
+  font-weight: 700;
+}
+
+/* Page d'accueil : panneau de bienvenue et titre animé mot par mot */
+.welcome-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 170px);
+  padding: 40px 20px;
+}
+.welcome {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 1100px;
+  padding: clamp(48px, 8vw, 96px) clamp(20px, 5vw, 64px);
+  border: 1px solid #d9edfb;
+  border-radius: 28px;
+  background-color: #ffffff;
+  background-image:
+    url("image/unchk.webp?v=2"),
+    radial-gradient(
+      circle at 18% 20%,
+      rgba(7, 136, 217, 0.18),
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 82% 75%,
+      rgba(16, 160, 64, 0.16),
+      transparent 45%
+    ),
+     
+    linear-gradient(160deg, #ffffff 0%, #f2faff 50%, #fff8ee 100%);
+  background-size: cover, auto, auto, auto;
+  background-position: center;
+  background-repeat: no-repeat;
+  box-shadow: 0 24px 60px rgba(32, 64, 80, 0.12);
+  text-align: center;
+}
+.welcome::before,
+.welcome::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+ 
+}
+.welcome::before {
+  top: -190px;
+  left: -120px;
+  width: 340px;
+  height: 340px;
+  background: radial-gradient(circle, rgba(7, 136, 217, 0.28), transparent 68%);
+  animation: welcomeFloat 9s ease-in-out infinite alternate;
+}
+.welcome::after {
+  right: -100px;
+  bottom: -180px;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(
+    circle,
+    rgba(224, 128, 32, 0.24),
+    transparent 68%
+  );
+  animation: welcomeFloat 11s ease-in-out infinite alternate-reverse;
+}
+.welcome-kicker {
+  position: relative;
+  display: inline-block;
+  margin: 0 0 26px;
+  padding: 8px 18px;
+  border: 1px solid #cfe8f8;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--color-primary);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: welcomeRise 0.8s ease 0.1s forwards;
+}
+.welcome-title {
+  position: relative;
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 4.6rem);
+  font-weight: 800;
+  line-height: 1.15;
+  text-decoration: none;
+}
+.welcome-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(28px) rotateX(-45deg);
+  filter: blur(10px);
+  background: linear-gradient(
+    110deg,
+    var(--color-blue-dark) 0%,
+    var(--color-primary) 35%,
+    var(--color-orange) 70%,
+    var(--color-green) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: welcomeReveal 0.85s cubic-bezier(0.2, 0.9, 0.25, 1) forwards;
+}
+.welcome-word:nth-of-type(1) {
+  animation-delay: 0.25s;
+}
+.welcome-word:nth-of-type(2) {
+  animation-delay: 0.38s;
+}
+.welcome-word:nth-of-type(3) {
+  animation-delay: 0.51s;
+}
+.welcome-word:nth-of-type(4) {
+  animation-delay: 0.64s;
+}
+.welcome-word:nth-of-type(5) {
+  animation-delay: 0.77s;
+}
+.welcome-word:nth-of-type(6) {
+  animation-delay: 0.9s;
+}
+.welcome-word:nth-of-type(7) {
+  animation-delay: 1.03s;
+}
+.welcome-word:nth-of-type(8) {
+  animation-delay: 1.16s;
+}
+.welcome-cursor {
+  display: inline-block;
+  width: 4px;
+  height: 0.9em;
+  margin-left: 8px;
+  border-radius: 4px;
+  background: var(--color-orange);
+  vertical-align: -0.06em;
+  opacity: 0;
+  animation: welcomeCaret 0.9s steps(2, start) 2s infinite;
+}
+.welcome-subtitle {
+  position: relative;
+  max-width: 60ch;
+  margin: 28px auto 0;
+  color: var(--color-blue-dark);
+  font-size: clamp(1rem, 2.2vw, 1.2rem);
+  line-height: 1.7;
+  opacity: 0;
+  animation: welcomeRise 0.9s ease 1.7s forwards;
+}
+.welcome-divider {
+  width: 0;
+  height: 3px;
+  margin: 30px auto;
+  border-radius: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--color-primary),
+    var(--color-orange),
+    var(--color-green)
+  );
+  animation: welcomeLine 1s ease 2.1s forwards;
+}
+.welcome-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px;
+  border-radius: 999px;
+  background: linear-gradient(
+    120deg,
+    var(--color-primary),
+    var(--color-blue-dark)
+  );
+  box-shadow: 0 12px 26px rgba(7, 136, 217, 0.28);
+  color: var(--color-white);
+  font-weight: 700;
+  text-decoration: none;
+  opacity: 0;
+  transform: translateY(16px);
+  animation: welcomeRise 0.9s ease 2.4s forwards;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.welcome-link:hover {
+  scale: 1.04;
+  box-shadow: 0 18px 32px rgba(224, 128, 32, 0.3);
+}
+.welcome-link:active {
+  scale: 1;
+}
+
+/* Animations CSS de la page d'accueil */
+@keyframes welcomeReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateX(0);
+    filter: blur(0);
+  }
+}
+@keyframes welcomeRise {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes welcomeLine {
+  to {
+    width: min(280px, 60%);
+  }
+}
+@keyframes welcomeCaret {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes welcomeFloat {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(30px, 25px) scale(1.12);
+  }
+}
+
+/* Adaptation de la mise en page aux écrans étroits (mobile/tablette) */
+@media (max-width: 768px) {
+  /* La navigation a déjà ses propres règles responsive plus haut dans le fichier. */
+  .rappel details > .rappel {
+    padding: 16px;
+  }
+  .rappel table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .rappel th,
+  .rappel td {
+    min-width: 140px;
+  }
+  .terms-page {
+    padding: 24px 14px 48px;
+  }
+  .terms-header {
+    padding: 26px 20px;
+  }
+  .terms-article {
+    padding: 20px 18px;
+  }
+  .terms-article h2 {
+    font-size: 1.1rem;
+  }
+  .terms-note {
+    padding: 14px 16px;
+  }
+  .terms-accept {
+    padding: 22px 16px;
+  }
+  .accept-button {
+    padding: 14px 18px;
+  }
+  .welcome-page {
+    padding: 20px 12px;
+  }
+  .welcome {
+    padding: 48px 18px;
+  }
+  .welcome-title {
+    font-size: clamp(1.8rem, 9vw, 2.8rem);
+  }
+}
+
+/* Respect du réglage système « réduire les animations » */
+@media (prefers-reduced-motion: reduce) {
+  .welcome::before,
+  .welcome::after,
+  .welcome-kicker,
+  .welcome-word,
+  .welcome-subtitle,
+  .welcome-divider,
+  .welcome-link {
+    animation: none;
+  }
+  .welcome-kicker,
+  .welcome-word,
+  .welcome-subtitle,
+  .welcome-link {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  .welcome-divider {
+    width: min(280px, 60%);
+  }
+  .welcome-cursor {
+    opacity: 1;
+    animation: none;
+  }
+  .accept-button,
+  .welcome-link {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Nouvelles pages (assistant, révision, espace étudiant).
+   Elles réutilisent uniquement les couleurs définies au début du fichier : le
+   design général reste donc le même que celui des pages déjà existantes.
+   ========================================================================== */
+
+/* Assistant de révision : maquette statique d'une fenêtre de discussion.
+   Rien n'est interactif pour l'instant : le champ est désactivé et un message
+   « Bientôt disponible » explique pourquoi. */
+
+.chat-page {
+  max-width: 860px;
+  margin: 0 auto;
+  padding-bottom: 40px;
+}
+.chat-window {
+  border: 1px solid #cfe3f3;
+  border-radius: 18px;
+  background: var(--color-white);
+  box-shadow: 0 16px 36px rgba(32, 64, 80, 0.12);
+  overflow: hidden;
+  margin-top: 28px;
+}
+.chat-window-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  background: linear-gradient(
+    120deg,
+    var(--color-primary),
+    var(--color-blue-dark)
+  );
+  color: var(--color-white);
+}
+.chat-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  font-weight: 800;
+}
+.chat-titre {
+  flex: 1;
+}
+.chat-titre h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+.chat-titre p {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+.chat-badge {
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+.chat-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 260px;
+  padding: 22px;
+  background: linear-gradient(180deg, #f7fbff 0%, #eef8ff 100%);
+}
+.chat-message {
+  max-width: 82%;
+  padding: 12px 16px;
+  border-radius: 14px;
+  line-height: 1.6;
+}
+.chat-message p {
+  margin: 0;
+}
+.chat-message--assistant {
+  align-self: flex-start;
+  border-top-left-radius: 4px;
+  background: var(--color-white);
+  border: 1px solid #d8ecfa;
+}
+.chat-message--etudiant {
+  align-self: flex-end;
+  border-top-right-radius: 4px;
+  background: #dff4e6;
+  border: 1px solid #bde5c8;
+}
+.chat-auteur {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--color-blue-dark);
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.chat-compose {
+  display: flex;
+  gap: 10px;
+  padding: 16px;
+  border-top: 1px solid #d8ecfa;
+  background: #f9fcff;
+}
+.chat-compose input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 16px;
+  border: 1px solid #cfe3f3;
+  border-radius: 999px;
+  background: var(--color-white);
+  font: inherit;
+}
+.chat-compose button {
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: var(--color-white);
+  font: inherit;
+  font-weight: 700;
+}
+/* Le navigateur grise nativement les champs disabled ; on rend la raison
+   visible avec un encadré juste en dessous. */
+.chat-compose input:disabled,
+.chat-compose button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.chat-avant {
+  margin: 18px auto 0;
+  padding: 16px 20px;
+  max-width: 860px;
+  border: 1px solid #f4d6ab;
+  border-radius: 12px;
+  background: #fff8e8;
+  color: #6b4708;
+  line-height: 1.6;
+}
+.chat-avant strong {
+  color: #a85a0b;
+}
+
+/* Révision : une carte par matière, avec les modules et leurs deux activités. */
+.revision-page {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.revision-intro {
+  margin: 0 auto;
+  max-width: 760px;
+  color: var(--color-blue-dark);
+  text-align: center;
+}
+.legend-etats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 20px;
+  margin: 20px 0 28px;
+  padding: 0;
+  list-style: none;
+}
+.legend-etats li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+.grille-matieres {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 22px;
+}
+.matiere-carte {
+  border: 1px solid #d8ecfa;
+  border-radius: 18px;
+  background: var(--color-white);
+  box-shadow: 0 8px 22px rgba(32, 64, 80, 0.08);
+  overflow: hidden;
+}
+.matiere-carte-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 22px;
+  background: linear-gradient(
+    120deg,
+    var(--color-primary),
+    var(--color-blue-dark)
+  );
+  color: var(--color-white);
+}
+.matiere-carte-head h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+.matiere-compteur {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+.module-liste {
+  margin: 0;
+  padding: 6px 18px 14px;
+  list-style: none;
+}
+.module-ligne {
+  padding: 14px 0;
+  border-bottom: 1px solid #eaf4fb;
+}
+.module-ligne:last-child {
+  border-bottom: 0;
+}
+.module-ligne[data-etat="verrouille"] .module-info {
+  opacity: 0.65;
+}
+.module-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.module-nom {
+  flex: 1 1 220px;
+  color: var(--color-blue-dark);
+  font-weight: 700;
+}
+/* Les états sont portés par data-etat : le backend pourra changer l'état en
+   modifiant cet attribut, sans avoir à refaire le HTML de la carte. */
+.etat-badge {
+  padding: 4px 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.etat-badge--verrouille {
+  background: #f1f3f5;
+  border-color: #dfe4e8;
+  color: #64748b;
+}
+.etat-badge--disponible {
+  background: var(--color-soft-blue);
+  border-color: #bfe0f5;
+  color: #056aa8;
+}
+.etat-badge--reussi {
+  background: #e9f8ee;
+  border-color: #b6e5c4;
+  color: #0b7a32;
+}
+.etat-badge--a-venir {
+  background: #fff5e6;
+  border-color: #f4d6ab;
+  color: #a85a0b;
+}
+.module-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: var(--color-white);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease;
+}
+.action-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+.action-btn:disabled {
+  background: #e2e8ec;
+  color: #64748b;
+  cursor: not-allowed;
+}
+.action-btn--td[data-etat="disponible"] {
+  background: var(--color-orange);
+}
+.action-btn[data-etat="reussi"] {
+  background: var(--color-green);
+}
+/* Le premier TD de chaque matière est offert : ce petit badge le rappelle. */
+.offert-badge {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--color-white);
+  color: #a85a0b;
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+/* Espace étudiant : progression, points, classement et abonnement. */
+.espace-page {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.espace-grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+.panneau {
+  padding: 20px;
+  border: 1px solid #d8ecfa;
+  border-radius: 16px;
+  background: var(--color-white);
+  box-shadow: 0 6px 18px rgba(32, 64, 80, 0.06);
+}
+.panneau h2 {
+  margin: 0 0 14px;
+  color: var(--color-blue-dark);
+  font-size: 1.15rem;
+}
+.progression-ligne {
+  margin-top: 14px;
+}
+.progression-entete {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+.barre-progression {
+  height: 10px;
+  margin-top: 6px;
+  border-radius: 999px;
+  background: #e6eef4;
+  overflow: hidden;
+}
+/* La largeur vient de la variable --progression posée sur chaque ligne :
+   le backend pourra remplacer ce pourcentage sans toucher au CSS. */
+.barre-progression span {
+  display: block;
+  width: var(--progression, 0%);
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--color-primary),
+    var(--color-green)
+  );
+}
+.points-valeur {
+  color: var(--color-primary);
+  font-size: 2.4rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.points-legende {
+  margin: 6px 0 0;
+  color: #64748b;
+  font-size: 0.88rem;
+}
+.classement-liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.classement-liste li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 6px;
+  border-bottom: 1px solid #eaf4fb;
+}
+.classement-liste li.moi {
+  border-radius: 8px;
+  background: var(--color-soft-blue);
+  font-weight: 700;
+}
+.abonnement-offre {
+  padding: 14px 16px;
+  border: 1px solid #bfe0f5;
+  border-radius: 12px;
+  background: var(--color-soft-blue);
+}
+.abonnement-offre h3 {
+  margin: 0 0 6px;
+  color: var(--color-blue-dark);
+}
+.abonnement-offre p {
+  margin: 0 0 8px;
+}
+.abonnement-offre p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 600px) {
+  .chat-message {
+    max-width: 94%;
+  }
+  .chat-compose {
+    flex-direction: column;
+  }
+  .chat-badge {
+    font-size: 0.7rem;
+  }
+}
+
+/* Compléments de la barre de navigation : le pseudo devient une pastille et le
+   bouton de déconnexion garde une taille de texte discrète. La base de ces
+   éléments est définie avec les autres règles de nav, en haut du fichier. */
+nav .lien-menu {
+  font-size: 0.85rem;
+}
+.menu-pseudo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--color-soft-blue);
+  color: var(--color-blue-dark);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.formulaire-page {
+  max-width: 760px;
+}
+.formulaire-compte {
+  display: grid;
+  gap: 18px;
+  margin-top: 18px;
+}
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.champ label {
+  color: var(--color-blue-dark);
+  font-weight: 700;
+}
+.champ input,
+.champ select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid #bfe0f5;
+  border-radius: 10px;
+  background: var(--color-white);
+  font: inherit;
+}
+.champ input:focus-visible,
+.champ select:focus-visible {
+  outline: 3px solid var(--color-orange);
+  outline-offset: 2px;
+}
+.aide-champ {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.85rem;
+}
+.message-erreur,
+.message-succes {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+.message-erreur {
+  border: 1px solid #f0b4b4;
+  background: #fff3f3;
+  color: #9b1c1c;
+}
+.message-succes {
+  border: 1px solid #b7e4c7;
+  background: #f1fff5;
+  color: #0b6b32;
+}
+.message-erreur:empty,
+.message-succes:empty {
+  display: none;
+}
+.lien-bas {
+  margin: 20px 0 0;
+  text-align: center;
+}
+.attente-message {
+  text-align: center;
+}
+.tableau-admin {
+  margin-top: 16px;
+  overflow-x: auto;
+}
+.tableau-admin table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+.tableau-admin th,
+.tableau-admin td {
+  padding: 10px 8px;
+  border-bottom: 1px solid #e2eef7;
+  text-align: left;
+  vertical-align: middle;
+}
+.tableau-admin th {
+  color: var(--color-blue-dark);
+  background: var(--color-soft-blue);
+}
+.btn-valider,
+.btn-refuser {
+  margin-right: 6px;
+  border-radius: 999px;
+  color: var(--color-white);
+  cursor: pointer;
+}
+/* Ligne d'abonnement qui arrive à échéance : simple repère visuel pour l'admin. */
+.proche-expiration {
+  box-shadow: inset 4px 0 0 var(--color-orange);
+  background: #fffaf2;
+}
+.btn-valider {
+  background: var(--color-green);
+}
+.btn-refuser {
+  background: #b42318;
+}
+@media (max-width: 600px) {
+  .formulaire-page {
+    padding: 20px 12px 48px;
+  }
+  .tableau-admin th,
+  .tableau-admin td {
+    padding: 8px 6px;
+    font-size: 0.82rem;
+  }
+}
+.bouton-secondaire {
+  margin-top: 10px;
+  background: var(--color-soft-blue);
+  box-shadow: none;
+  color: var(--color-blue-dark);
+}
+.bouton-secondaire:hover {
+  box-shadow: none;
+}
+
+/* Attribut HTML "hidden" : on le force ici, car .btn impose display:inline-flex. */
+[hidden] {
+  display: none !important;
+}
+
+/* Quiz : une carte par question, lisible sur petit écran. */
+.quiz-form,
+.liste-exercices {
+  margin-top: 20px;
+}
+.question-bloc,
+.exercice-bloc {
+  margin-bottom: 16px;
+  padding: 16px;
+  border: 1px solid #cfe3f3;
+  border-radius: 16px;
+  background: var(--color-white);
+  box-shadow: 0 8px 20px rgba(32, 64, 80, 0.06);
+}
+.question-bloc legend {
+  padding: 0 6px;
+  color: var(--color-blue-dark);
+  font-weight: 700;
+}
+.option-reponse {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid #d8ecfa;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.option-reponse:hover {
+  border-color: var(--color-primary);
+  background: var(--color-soft-blue);
+}
+.option-reponse input {
+  margin-top: 3px;
+  accent-color: var(--color-primary);
+}
+.extrait-code {
+  overflow-x: auto;
+  padding: 12px;
+  border-radius: 10px;
+  background: #0d2436;
+  color: #eaf6ff;
+  font-size: 0.85rem;
+  white-space: pre-wrap;
+}
+.resultat-score {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-blue-dark);
+}
+.correction-ligne {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-left: 4px solid var(--color-orange);
+  border-radius: 0 12px 12px 0;
+  background: #fffaf2;
+}
+.correction-ligne h3,
+.correction-ligne h4 {
+  margin-top: 0;
+  color: var(--color-blue-dark);
+}
+
+/* TD : chaque exercice se déplie quand l'étudiant veut travailler dessus. */
+.exercice-bloc summary {
+  color: var(--color-blue-dark);
+  font-weight: 700;
+  cursor: pointer;
+}
+.note-source {
+  color: #5b7181;
+  font-size: 0.86rem;
+}
+.liste-indices {
+  margin: 8px 0;
+  padding-left: 22px;
+  color: #35566d;
+}
+.zone-saisie-td textarea {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 10px 0;
+  padding: 10px;
+  border: 1px solid #cfe3f3;
+  border-radius: 12px;
+  font-family: inherit;
+  resize: vertical;
+}
+.message-local {
+  min-height: 1em;
+  color: var(--color-green);
+  font-size: 0.9rem;
+}
+
+/* Suivi admin : couleurs simples pour distinguer les trois états. */
+.etat-badge--vide {
+  background: #eceff2;
+  color: #52606d;
+}
+.etat-badge--brouillon {
+  background: #fff2d9;
+  color: #a85a0b;
+}
+.etat-badge--publie {
+  background: #e5f7ec;
+  color: #176b3a;
+}
+.tableau-contenus td:last-child {
+  white-space: nowrap;
+}
+
+/* Page d'accueil : style artistique basé sur la palette définie en haut du fichier.
+   L'image de fond couvre toute la page et est assombrie par un dégradé
+   near-black / blue-dark / black, avec des halos primary / orange / green. */
+.welcome-page {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  /* Couches, de haut en bas : halos colorés, voile sombre, puis image pleine page. */
+  background-image:
+    radial-gradient(circle at 14% 16%, rgba(7, 136, 217, 0.42), transparent 40%),
+    radial-gradient(circle at 86% 20%, rgba(224, 128, 32, 0.34), transparent 42%),
+    radial-gradient(circle at 74% 86%, rgba(16, 160, 64, 0.3), transparent 44%),
+    linear-gradient(
+      155deg,
+      rgba(8, 8, 8, 0.78) 0%,
+      rgba(32, 64, 80, 0.72) 52%,
+      rgba(0, 0, 0, 0.85) 100%
+    ),
+    url("image/unchk.webp");
+  background-size: auto, auto, auto, auto, cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+/* Grille de points discrète, estompée en haut et en bas de la page. */
+.welcome-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(rgba(234, 246, 255, 0.16) 1px, transparent 1px);
+  background-size: 26px 26px;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 25%, #000 75%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 25%, #000 75%, transparent);
+  opacity: 0.5;
+}
+/* Grand cercle orbital posé derrière le contenu. */
+.welcome-page::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 60vw;
+  height: 60vw;
+  max-width: 720px;
+  max-height: 720px;
+  right: -18vw;
+  top: 8%;
+  border: 1px solid rgba(234, 246, 255, 0.09);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 60px rgba(7, 136, 217, 0.04),
+    0 0 0 120px rgba(224, 128, 32, 0.03),
+    inset 0 0 90px rgba(7, 136, 217, 0.08);
+  pointer-events: none;
+}
+
+/* Panneau transparent : fond translucide et flou pour laisser voir l'image pleine page. */
+.welcome {
+  border: 1px solid rgba(234, 246, 255, 0.18);
+  background:
+    linear-gradient(135deg, rgba(234, 246, 255, 0.1), rgba(7, 136, 217, 0)),
+    rgba(8, 8, 8, 0);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0),
+    inset 0 1px 0 rgba(255, 255, 255, 0),
+    0 0 60px rgba(7, 136, 217, 0);
+}
+.welcome::before {
+  top: -120px;
+  left: -80px;
+  width: 280px;
+  height: 280px;
+  background: radial-gradient(circle, rgba(7, 136, 217, 0.5), transparent 68%);
+}
+.welcome::after {
+  right: -80px;
+  bottom: -120px;
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(circle, rgba(224, 128, 32, 0.42), transparent 68%);
+}
+
+/* Ornements : anneau tournant, pastilles flottantes et trait courbe. */
+.art-deco {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.art-deco span {
+  position: absolute;
+  display: block;
+}
+.art-ring {
+  top: -90px;
+  right: -90px;
+  width: 220px;
+  height: 220px;
+  border: 1px dashed rgba(234, 246, 255, 0.22);
+  border-radius: 50%;
+  animation: artSpin 26s linear infinite;
+}
+.art-ring::after {
+  content: "";
+  position: absolute;
+  inset: 22px;
+  border: 1px solid rgba(224, 128, 32, 0.3);
+  border-radius: 50%;
+}
+.art-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  box-shadow: 0 0 16px currentColor;
+}
+.art-dot--blue {
+  top: 18%;
+  left: 12%;
+  background: var(--color-primary);
+  color: var(--color-primary);
+  animation: artFloat 7s ease-in-out infinite alternate;
+}
+.art-dot--orange {
+  top: 26%;
+  right: 14%;
+  background: var(--color-orange);
+  color: var(--color-orange);
+  animation: artFloat 9s ease-in-out infinite alternate-reverse;
+}
+.art-dot--green {
+  bottom: 20%;
+  left: 18%;
+  background: var(--color-green);
+  color: var(--color-green);
+  animation: artFloat 8s ease-in-out infinite alternate;
+}
+.art-stroke {
+  bottom: 16%;
+  right: 16%;
+  width: 70px;
+  height: 70px;
+  border-bottom: 2px solid rgba(16, 160, 64, 0.5);
+  border-right: 2px solid rgba(16, 160, 64, 0.5);
+  border-radius: 0 0 50% 0;
+  transform: rotate(20deg);
+}
+
+/* Surtitre : pastille avec point orange lumineux. */
+.welcome-kicker {
+  border: 1px solid rgba(7, 136, 217, 0.45);
+  background: rgba(8, 8, 8, 0.4);
+  color: var(--color-soft-blue);
+  box-shadow: 0 0 24px rgba(7, 136, 217, 0.2);
+}
+.welcome-kicker::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--color-orange);
+  box-shadow: 0 0 12px var(--color-orange);
+}
+
+/* Chaque mot du titre reçoit un dégradé différent de la palette. */
+.welcome-word:nth-of-type(1) {
+  background-image: linear-gradient(110deg, var(--color-soft-blue), var(--color-primary));
+}
+.welcome-word:nth-of-type(2) {
+  background-image: linear-gradient(110deg, var(--color-primary), var(--color-white));
+}
+.welcome-word:nth-of-type(3) {
+  background-image: linear-gradient(110deg, var(--color-white), var(--color-orange));
+}
+.welcome-word:nth-of-type(4) {
+  background-image: linear-gradient(110deg, var(--color-orange), var(--color-green));
+}
+.welcome-word:nth-of-type(5) {
+  background-image: linear-gradient(110deg, var(--color-green), var(--color-soft-blue));
+}
+.welcome-word:nth-of-type(6) {
+  background-image: linear-gradient(110deg, var(--color-soft-blue), var(--color-primary));
+}
+.welcome-word:nth-of-type(7) {
+  background-image: linear-gradient(110deg, var(--color-orange), var(--color-white));
+}
+.welcome-word:nth-of-type(8) {
+  background-image: linear-gradient(110deg, var(--color-green), var(--color-orange));
+}
+.welcome-cursor {
+  box-shadow: 0 0 14px var(--color-orange);
+}
+.welcome-subtitle {
+  color: var(--color-soft-blue);
+}
+/* Séparateur en dégradé avec losange blanc central. */
+.welcome-divider {
+  position: relative;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-primary),
+    var(--color-orange),
+    var(--color-green),
+    transparent
+  );
+  box-shadow: 0 0 18px rgba(7, 136, 217, 0.5);
+}
+.welcome-divider::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  background: var(--color-white);
+  transform: translate(-50%, -50%) rotate(45deg);
+  box-shadow: 0 0 14px var(--color-orange);
+}
+/* Bouton principal : dégradé primary / blue-dark / near-black, liseré orange. */
+.welcome-link {
+  scale: 1;
+  border: 1px solid rgba(234, 246, 255, 0.35);
+  background: linear-gradient(
+    120deg,
+    var(--color-primary) 0%,
+    var(--color-blue-dark) 55%,
+    var(--color-near-black) 100%
+  );
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.4),
+    0 0 0 4px rgba(7, 136, 217, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  color: var(--color-white);
+}
+.welcome-link::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 1px solid var(--color-orange);
+  border-radius: inherit;
+  opacity: 0.45;
+  pointer-events: none;
+}
+.welcome-link:hover {
+  scale: 1;
+  transform: translateY(-3px);
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.45),
+    0 0 28px rgba(224, 128, 32, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+.welcome-link:active {
+  transform: translateY(0);
+}
+
+/* Animations des ornements et du titre. */
+@keyframes artSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes artFloat {
+  to {
+    transform: translate(18px, 14px);
+  }
+}
+/* Respect du réglage système « réduire les animations ». */
+@media (prefers-reduced-motion: reduce) {
+  .art-ring,
+  .art-dot {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   Page Révision : grille des matières et navigation à quatre niveaux.
+   Les règles sont préfixées (revision-, carte-matiere-, module-carte-) pour
+   ne pas entrer en conflit avec l'ancienne page et les autres écrans.
+   ========================================================================== */
+
+.revision-page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 36px 20px 64px;
+}
+
+/* Fil d'Ariane commun à revision.html, quiz.html et td.html. */
+.fil-ariane {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 18px;
+  color: #64748b;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.fil-ariane a {
+  color: #056aa8;
+  font-weight: 700;
+  text-decoration: none;
+}
+.fil-ariane a:hover,
+.fil-ariane a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.fil-ariane [aria-current="page"] {
+  color: var(--color-blue-dark);
+  font-weight: 800;
+}
+.fil-ariane-separateur {
+  color: #94a3b8;
+  font-weight: 700;
+}
+
+.chargement-revision {
+  margin: 0;
+  color: #64748b;
+}
+
+/* Grille responsive : 1 colonne sur mobile, 2 sur tablette, 3 sur grand écran. */
+.grille-cartes-matieres {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+  margin-top: 24px;
+}
+
+/* Carte de matière : le lien du titre s'étend sur toute la carte. */
+.carte-matiere {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #d8ecfa;
+  border-radius: 18px;
+  background: var(--color-white);
+  box-shadow: 0 8px 22px rgba(32, 64, 80, 0.08);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+.carte-matiere:hover {
+  transform: translateY(-3px);
+  border-color: #bfe0f5;
+  box-shadow: 0 16px 32px rgba(7, 136, 217, 0.16);
+}
+.carte-matiere:focus-within {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.visuel-matiere {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--color-blue-dark);
+}
+.carte-matiere__media {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+}
+.visuel-matiere__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.visuel-matiere__initiale {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  color: var(--color-white);
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+/*
+ * Anneau de progression en bas à droite de l'image.
+ * On garde la place et la taille de l'ancien engrenage : 30 px. La variable
+ * --progression est posée par revision.js et remplit le pourtour.
+ */
+.carte-matiere__progression {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--color-primary) var(--progression, 0%),
+    rgba(255, 255, 255, 0.3) var(--progression, 0%)
+  );
+  color: var(--color-white);
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  transition: box-shadow 0.2s ease;
+}
+/* Le centre sombre laisse voir l'anneau et rend le chiffre lisible sur l'image. */
+.carte-matiere__progression::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: rgba(15, 30, 40, 0.82);
+}
+/* Zone de clic élargie sans changer la taille visible de la pastille. */
+.carte-matiere__progression::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+}
+.carte-matiere__progression:hover {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+.carte-matiere__progression:focus-visible {
+  outline: 3px solid var(--color-orange);
+  outline-offset: 3px;
+}
+.carte-matiere__progression-valeur {
+  position: relative;
+  z-index: 1;
+  font-size: 0.52rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.carte-matiere__corps {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px 18px;
+}
+.carte-matiere__titre {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.3;
+}
+.carte-matiere__lien {
+  color: var(--color-blue-dark);
+  font-weight: 800;
+  text-decoration: none;
+}
+.carte-matiere__lien::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+.carte-matiere__meta {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+/* Menu ⋮ : au-dessus du lien étiré pour rester cliquable. */
+.carte-matiere__menu {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+}
+.bouton-raccourcis {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid #d8ecfa;
+  border-radius: 50%;
+  background: var(--color-white);
+  color: var(--color-blue-dark);
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(32, 64, 80, 0.14);
+}
+.bouton-raccourcis:hover {
+  background: var(--color-soft-blue);
+}
+.bouton-raccourcis:focus-visible {
+  outline: 3px solid var(--color-orange);
+  outline-offset: 2px;
+}
+.menu-raccourcis {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 4;
+  min-width: 130px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid #d8ecfa;
+  border-radius: 12px;
+  background: var(--color-white);
+  box-shadow: 0 14px 28px rgba(32, 64, 80, 0.18);
+}
+.menu-raccourcis[hidden] {
+  display: none;
+}
+.menu-raccourcis a {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--color-blue-dark);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.menu-raccourcis a:hover,
+.menu-raccourcis a:focus-visible {
+  background: var(--color-soft-blue);
+  outline: none;
+}
+
+/* Niveaux 2 et 3 : bouton de retour, en-tête et blocs Quiz / TD. */
+.bouton-retour {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 18px;
+  padding: 8px 14px;
+  border: 1px solid #d8ecfa;
+  border-radius: 999px;
+  background: var(--color-white);
+  color: #056aa8;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(32, 64, 80, 0.06);
+}
+.bouton-retour:hover {
+  background: var(--color-soft-blue);
+}
+.bouton-retour:focus-visible {
+  outline: 3px solid var(--color-orange);
+  outline-offset: 2px;
+}
+
+.entete-matiere {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 24px;
+  padding: 22px;
+  border: 1px solid #d8ecfa;
+  border-radius: 20px;
+  background: var(--color-white);
+  box-shadow: 0 8px 22px rgba(32, 64, 80, 0.08);
+}
+.entete-matiere__media {
+  flex: 0 0 auto;
+  width: 140px;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+}
+.entete-matiere__titre {
+  margin: 0;
+  color: var(--color-blue-dark);
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  line-height: 1.2;
+  text-decoration: none;
+}
+.entete-matiere__texte {
+  margin: 8px 0 0;
+  color: #64748b;
+}
+
+.choix-types {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+.bloc-type {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 185px;
+  padding: 22px;
+  border: 1px solid #d8ecfa;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #ffffff 0%, #f5fbff 100%);
+  color: var(--color-blue-dark);
+  text-decoration: none;
+  box-shadow: 0 8px 22px rgba(32, 64, 80, 0.08);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+.bloc-type:hover {
+  transform: translateY(-3px);
+  border-color: #bfe0f5;
+  box-shadow: 0 16px 32px rgba(7, 136, 217, 0.16);
+}
+.bloc-type:focus-visible {
+  outline: 3px solid var(--color-orange);
+  outline-offset: 2px;
+}
+.bloc-type__pastille {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--color-primary);
+  color: var(--color-white);
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+.bloc-type--td .bloc-type__pastille {
+  background: var(--color-orange);
+}
+.bloc-type--quiz .bloc-type__pastille {
+  background: var(--color-primary);
+}
+.bloc-type__titre {
+  margin: 0;
+  font-size: 1.3rem;
+  text-decoration: none;
+}
+.bloc-type__compteur {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+.bloc-type__action {
+  margin-top: auto;
+  color: #056aa8;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.entete-niveau {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.entete-niveau__media {
+  flex: 0 0 auto;
+  width: 96px;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+}
+.entete-niveau__titre {
+  margin: 0;
+  color: var(--color-blue-dark);
+  font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+  line-height: 1.25;
+  text-decoration: none;
+}
+.entete-niveau__compteur {
+  margin: 6px 0 0;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+/* Liste des modules du niveau 3. */
+.liste-modules {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.module-carte {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 18px;
+  border: 1px solid #d8ecfa;
+  border-radius: 14px;
+  background: var(--color-white);
+  color: inherit;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(32, 64, 80, 0.06);
+}
+.module-carte--ouvert {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+.module-carte--ouvert:hover {
+  transform: translateY(-2px);
+  border-color: #bfe0f5;
+  box-shadow: 0 12px 26px rgba(7, 136, 217, 0.14);
+}
+.module-carte--ouvert:focus-visible {
+  outline: 3px solid var(--color-orange);
+  outline-offset: 2px;
+}
+.module-carte--ferme {
+  background: #f8fafc;
+  border-color: #e2e8ec;
+}
+.module-carte__entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px 12px;
+}
+.module-carte__titre {
+  margin: 0;
+  color: var(--color-blue-dark);
+  font-size: 1rem;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.module-carte--ferme .module-carte__titre {
+  color: #475569;
+}
+.module-carte__badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.module-carte__detail {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+.module-carte__ouvrir {
+  margin-top: 2px;
+  color: #056aa8;
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+.etat-badge--reserve {
+  background: #f3e8ff;
+  border-color: #d8b4fe;
+  color: #6b21a8;
+}
+.offert-badge--liste {
+  padding: 3px 8px;
+  border: 1px solid #f4d6ab;
+  background: #fff5e6;
+  color: #a85a0b;
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+.lien-abonnement {
+  color: #a85a0b;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Fiche « Ma progression » : une seule boîte modale réutilisée par les cartes. */
+.fiche-progression {
+  width: min(360px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid #d8ecfa;
+  border-radius: 18px;
+  background: var(--color-white);
+  color: var(--color-blue-dark);
+  box-shadow: 0 24px 60px rgba(15, 30, 40, 0.35);
+  overflow: auto;
+}
+.fiche-progression::backdrop {
+  background: rgba(15, 30, 40, 0.55);
+  backdrop-filter: blur(2px);
+}
+.fiche-progression__entete {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 18px 0;
+}
+.fiche-progression__surtitre {
+  margin: 0 0 3px;
+  color: #64748b;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.fiche-progression__titre {
+  margin: 0;
+  color: var(--color-blue-dark);
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+.fiche-progression__fermer {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid #d8ecfa;
+  border-radius: 50%;
+  background: var(--color-white);
+  color: var(--color-blue-dark);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+.fiche-progression__fermer:hover {
+  background: var(--color-soft-blue);
+}
+.fiche-progression__fermer:focus-visible {
+  outline: 3px solid var(--color-orange);
+  outline-offset: 2px;
+}
+.fiche-progression__corps {
+  padding: 14px 18px 20px;
+}
+.fiche-progression__message {
+  margin: 0;
+  color: #64748b;
+  line-height: 1.55;
+}
+.fiche-progression__stats {
+  display: grid;
+  gap: 0;
+  margin: 16px 0 0;
+}
+.fiche-progression__stat {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 7px 0;
+  border-bottom: 1px solid #eaf4fb;
+}
+.fiche-progression__stat dt {
+  color: #64748b;
+  font-size: 0.86rem;
+}
+.fiche-progression__stat dd {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-align: right;
+}
+.fiche-progression__etat {
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  border: 1px solid #d8ecfa;
+  border-radius: 10px;
+  background: #f5fbff;
+  color: #475569;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+.fiche-progression__prochain {
+  margin: 12px 0 0;
+  color: #64748b;
+  font-size: 0.88rem;
+}
+.fiche-progression__action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-top: 12px;
+  padding: 11px 16px;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: var(--color-white);
+  font-size: 0.95rem;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+}
+.fiche-progression__action:hover {
+  background: var(--color-blue-dark);
+}
+.fiche-progression__action:focus-visible {
+  outline: 3px solid var(--color-orange);
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .revision-page {
+    padding: 24px 14px 48px;
+  }
+  .grille-cartes-matieres {
+    grid-template-columns: 1fr;
+  }
+  .entete-matiere {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 18px;
+  }
+  .entete-matiere__media {
+    width: 100%;
+    max-width: 220px;
+  }
+  .entete-niveau {
+    align-items: flex-start;
+  }
+  .entete-niveau__media {
+    width: 72px;
+  }
+}
+
+/* ============================================================
+   Rendu Markdown dans les bulles de l'assistant
+   Objectif : titres/listes/tableaux/code lisibles, sans casser la mise en page
+   (surtout sur mobile 360 px) et sans déborder de la bulle.
+   ============================================================ */
+
+/* Le conteneur du texte d'une bulle. min-width:0 évite qu'un tableau/code
+   pousse la bulle hors de l'écran sur mobile. */
+.chat-texte {
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+.chat-texte > :first-child { margin-top: 0; }
+.chat-texte > :last-child { margin-bottom: 0; }
+.chat-texte p { margin: 0 0 10px 0; line-height: 1.6; }
+
+/* Titres bornés : jamais plus grands que le texte de la page (ils restent
+   discrets dans une bulle, au plus ~un cran au-dessus du corps). */
+.chat-texte h1,
+.chat-texte h2,
+.chat-texte h3,
+.chat-texte h4 {
+  margin: 12px 0 6px 0;
+  line-height: 1.3;
+  font-weight: 700;
+  color: #0d3552;
+}
+.chat-texte h1 { font-size: 1.05rem; }
+.chat-texte h2 { font-size: 1rem; }
+.chat-texte h3 { font-size: 0.98rem; }
+.chat-texte h4 { font-size: 0.95rem; }
+
+/* Listes lisibles, bien indentées. */
+.chat-texte ul,
+.chat-texte ol { margin: 6px 0 10px 0; padding-left: 22px; }
+.chat-texte li { margin: 4px 0; }
+
+/* Gras / italique. */
+.chat-texte strong { font-weight: 700; }
+.chat-texte em { font-style: italic; }
+
+/* Code inline : fond léger, petite police, ne déborde pas. */
+.chat-texte :not(pre) > code {
+  background: #e9f2f8;
+  color: #123a57;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.9em;
+  word-break: break-word;
+}
+
+/* Bloc de code : fond sombre, défilement horizontal, jamais plus large que la bulle.
+   Réutilise l'esprit des blocs de code des rappels (fond sombre, monospace). */
+.chat-texte .bloc-code {
+  margin: 10px 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #243b53;
+  background: #102a43;
+  max-width: 100%;
+}
+.chat-texte .bloc-code__barre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  background: #18344f;
+  color: #d7e7f5;
+  font-size: 0.78rem;
+}
+.chat-texte .bloc-code__langage {
+  font-family: Consolas, "Courier New", monospace;
+  text-transform: lowercase;
+  opacity: 0.9;
+}
+.chat-texte .bloc-code__copier {
+  border: 1px solid #4f6f8a;
+  background: transparent;
+  color: #e7f2fb;
+  border-radius: 6px;
+  padding: 3px 10px;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.chat-texte .bloc-code__copier:hover,
+.chat-texte .bloc-code__copier:focus-visible {
+  background: #2a4f6d;
+}
+.chat-texte pre {
+  margin: 0;
+  padding: 12px;
+  overflow-x: auto;
+  max-width: 100%;
+  background: #102a43;
+  color: #f0f4f8;
+}
+.chat-texte pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  white-space: pre;
+}
+
+/* Tableaux : défilement horizontal sur mobile pour ne jamais déborder. */
+.chat-texte table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 10px 0;
+  font-size: 0.92rem;
+}
+.chat-texte th,
+.chat-texte td {
+  border: 1px solid #c8d8e6;
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+.chat-texte th { background: #eaf3fa; font-weight: 700; }
+
+.chat-texte blockquote {
+  margin: 8px 0;
+  padding: 6px 12px;
+  border-left: 4px solid #7fb3d8;
+  background: #f3f8fc;
+  color: #24445f;
+}
+.chat-texte hr { border: 0; border-top: 1px solid #c8d8e6; margin: 10px 0; }
+.chat-texte a { color: #0a66a8; text-decoration: underline; }
+
+/* La bulle assistant peut contenir des blocs larges : on borne sa largeur. */
+.chat-message { max-width: min(88%, 760px); overflow-wrap: break-word; }
+@media (max-width: 520px) {
+  .chat-message { max-width: 94%; }
+  .chat-texte pre code { font-size: 0.82rem; }
+}
+
+/* ============================================================
+   Intro assistant : masquée dès le premier message envoyé
+   Pourquoi : libérer la place pour la conversation (surtout sur mobile 360 px).
+   [hidden] garantit que l'élément ne prend plus aucun espace.
+   ============================================================ */
+#assistant-intro[hidden] {
+  display: none !important;
+}
+
+/* La page chat occupe la hauteur disponible : quand l'intro disparaît,
+   la fenêtre de conversation prend la place libérée. */
+.chat-page {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - 140px);
+}
+
+/* La fenêtre grandit pour remplir la page ; les messages prennent l'espace restant. */
+.chat-window {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+.chat-messages {
+  flex: 1;
+  min-height: 160px;
+  overflow-y: auto;
+}
+/* Le formulaire de saisie reste visible en bas de la fenêtre. */
+.chat-compose {
+  flex-shrink: 0;
+}

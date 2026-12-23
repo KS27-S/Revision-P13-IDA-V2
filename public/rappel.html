@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- Page des rappels de cours : la liste vient de /api/rappels et le texte de
+     chaque fiche de /api/rappels/:id. Aucun cours n'est écrit dans ce fichier :
+     sinon les fiches des modules payants seraient lisibles dans le code source. -->
+<html lang="fr">
+  <!-- En-tête : métadonnées, titre de l'onglet et feuille de style commune -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rappel de cours | Révision P13 IDA</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- En-tête commun : script.js remplit ce conteneur avec le logo et le menu -->
+    <header id="site-header"></header>
+
+    <!-- Contenu principal : le JavaScript insère les fiches dans ce conteneur -->
+    <main>
+      <div class="terms-header">
+      <h1>Rappel de cours</h1>
+      <p>Bienvenue dans la section de rappel de cours !</p>
+      <p>
+        Cette section contient des rappels de cours sur différents sujets liés à
+        l'informatique et à la programmation. Vous pouvez cliquer sur les titres
+        pour développer les sections et accéder aux informations détaillées.
+      </p>
+      </div>
+      <!-- Message de chargement, remplacé par rappel.js (ou par un message
+           d'erreur si le serveur est indisponible). -->
+      <p id="message-rappels" role="status">Chargement des rappels…</p>
+      <div id="liste-rappels"></div>
+    </main>
+
+    <!-- Pied de page commun : script.js remplit ce conteneur -->
+    <footer id="site-footer"></footer>
+    <!-- Script commun (navigation) puis script propre à cette page -->
+    <script src="script.js" defer></script>
+    <script src="rappel.js" defer></script>
+  </body>
+</html>

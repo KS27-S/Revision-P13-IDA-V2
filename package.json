@@ -1,0 +1,35 @@
+{
+  "name": "revision-p13-ida",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Plateforme de révision de la promotion IDA P13 : front statique et API Express/SQLite",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "init-bd": "node scripts/init-bd.js",
+    "sauvegarde-bd": "node scripts/sauvegarde-bd.js",
+    "exporter-sql": "node scripts/exporter-sql.js",
+    "creer-admin": "node scripts/creer-admin.js",
+    "init-contenu": "node scripts/init-contenu.js",
+    "importer-rappels": "node scripts/importer-rappels.js",
+    "importer-contenu": "node scripts/importer-contenu.js",
+    "test": "node --test tests"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "better-sqlite3": "^13.2.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "helmet": "^8.3.0"
+  },
+  "devDependencies": {
+    "dompurify": "3.5.1",
+    "jsdom": "25.0.1",
+    "marked": "18.4.0"
+  }
+}
