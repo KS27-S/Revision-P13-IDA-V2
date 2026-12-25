@@ -107,9 +107,48 @@ ${contenuPayant}          </div>
   assert.equal(parSlug.get("introduction"), contenuOffert);
   assert.equal(parSlug.get("langage-javascript"), contenuPayant);
 
-  // Relancer l'import ne doit ni dupliquer ni écraser.
+  // Bug signalé : un rappel importé (complet) apparaissait "vide" dans le suivi.
+  // Il doit être en brouillon, jamais publié automatiquement.
+  const statuts = base
+    .prepare(
+      `SELECT c.statut, m.slug
+       FROM contenus c JOIN modules m ON m.id = c.module_id
+       WHERE c.type = 'rappel' AND m.slug IN ('introduction', 'langage-javascript')
+       ORDER BY m.slug`
+    )
+    .all();
+  assert.deepEqual(statuts, [
+    { statut: "brouillon", slug: "introduction" },
+    { statut: "brouillon", slug: "langage-javascript" },
+  ]);
+
+  // Relancer l'import ne doit ni dupliquer ni écraser, ni publier.
   const second = importerRappels(base, chemin);
   assert.equal(second.importes, 0);
   assert.equal(second.ignores, 2);
   assert.equal(base.prepare("SELECT COUNT(*) AS n FROM rappels").get().n, 2);
+  const statutsApres = base
+    .prepare(
+      `SELECT c.statut FROM contenus c JOIN modules m ON m.id = c.module_id
+       WHERE c.type = 'rappel' AND m.slug = 'introduction'`
+    )
+    .get();
+  assert.equal(statutsApres.statut, "brouillon");
+
+  // Un rappel déjà publié par l'admin ne doit jamais être dépublié.
+  base
+    .prepare(
+      `UPDATE contenus SET statut = 'publie'
+       WHERE module_id = (SELECT id FROM modules WHERE slug = 'introduction')
+         AND type = 'rappel'`
+    )
+    .run();
+  importerRappels(base, chemin);
+  const statutPublie = base
+    .prepare(
+      `SELECT c.statut FROM contenus c JOIN modules m ON m.id = c.module_id
+       WHERE c.type = 'rappel' AND m.slug = 'introduction'`
+    )
+    .get();
+  assert.equal(statutPublie.statut, "publie");
 });

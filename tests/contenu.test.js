@@ -158,15 +158,18 @@ test("l'import charge 37 quiz et 31 TD, sans toucher aux rappels existants", fun
     /introduction-mobile\.td\.json/
   );
 
+  // Le texte du rappel déjà en base ne doit jamais être écrasé.
   const contenuRappel = base
     .prepare("SELECT contenu_html FROM rappels WHERE module_id = ?")
     .get(moduleAvecRappel.id);
   assert.equal(contenuRappel.contenu_html, "<p>NE PAS TOUCHER</p>");
 
+  // Un rappel présent mais jamais publié ne doit pas être publié automatiquement :
+  // il reste en brouillon pour que l'admin décide.
   const statutRappel = base
     .prepare("SELECT statut FROM contenus WHERE module_id = ? AND type = 'rappel'")
     .get(moduleAvecRappel.id);
-  assert.equal(statutRappel.statut, "publie");
+  assert.equal(statutRappel.statut, "brouillon");
 });
 
 test("relancer l'import ne crée ni doublon ni réécriture inutile", function () {

@@ -88,6 +88,14 @@ function listerContenus(base) {
         detail = `${module.nb_exercices} exercice(s)`;
       }
 
+      const ligneSuivi = base
+        .prepare("SELECT statut, verrouille FROM contenus WHERE module_id = ? AND type = ?")
+        .get(module.module_id, type);
+      const complet = estComplet(base, module.module_id, type);
+      // Pas de ligne de suivi : un contenu complet est un brouillon (jamais
+      // publié automatiquement), un contenu absent reste "vide".
+      const statut = ligneSuivi?.statut || (complet ? "brouillon" : "vide");
+
       contenus.push({
         moduleId: module.module_id,
         matiereSlug: module.matiere_slug,
@@ -97,15 +105,9 @@ function listerContenus(base) {
         type,
         // Les statuts des trois types sont lus séparément : la requête ci-dessus
         // ne joint que 'rappel' pour éviter trois lignes par module.
-        statut: base
-          .prepare("SELECT statut FROM contenus WHERE module_id = ? AND type = ?")
-          .get(module.module_id, type)?.statut || "vide",
-        verrouille: Boolean(
-          base
-            .prepare("SELECT verrouille FROM contenus WHERE module_id = ? AND type = ?")
-            .get(module.module_id, type)?.verrouille
-        ),
-        complet: estComplet(base, module.module_id, type),
+        statut,
+        verrouille: Boolean(ligneSuivi?.verrouille),
+        complet,
         detail,
       });
     });

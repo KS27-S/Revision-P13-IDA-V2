@@ -285,19 +285,27 @@ function importerContenu(base, racineContenu) {
   ).length;
 
   const importer = base.transaction(function () {
-    // Étape 1 : une ligne de statut par module et par type. Les rappels déjà
-    // en base restent 'publie' (comportement actuel du site) ; leur texte et
-    // leur titre ne sont jamais touchés.
+    // Étape 1 : une ligne de suivi par module et par type.
+    // Règle importante : un rappel ne doit jamais être publié automatiquement.
+    // - rappel déjà en base : on crée le suivi en "brouillon" seulement s'il
+    //   manque (INSERT OR IGNORE), sans toucher un statut déjà choisi par l'admin.
+    // - rappel absent : le suivi reste "vide" (pas de contenu à publier).
+    // Le texte et le titre des rappels ne sont jamais modifiés ici.
     modulesBase.forEach(function (module) {
       const rappelExistant = base
         .prepare("SELECT 1 FROM rappels WHERE module_id = ?")
         .get(module.id);
       if (rappelExistant) {
         rapport.rappels.dejaEnBase += 1;
+        // Si la ligne de suivi manque, on la crée en brouillon (pas publié).
+        insererStatut(base, module.id, "rappel", "brouillon");
+        // Si la ligne existe encore en "vide" (ancien bug), on la passe en
+        // brouillon. On ne touche jamais à un rappel déjà publié.
+        marquerBrouillon(base, module.id, "rappel");
       } else {
         rapport.rappels.gabaritsVides += 1;
+        insererStatut(base, module.id, "rappel", "vide");
       }
-      insererStatut(base, module.id, "rappel", rappelExistant ? "publie" : "vide");
       insererStatut(base, module.id, "quiz", "vide");
       insererStatut(base, module.id, "td", "vide");
     });

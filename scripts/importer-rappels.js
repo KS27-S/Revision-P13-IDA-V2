@@ -109,6 +109,17 @@ function importerRappels(base, cheminSource) {
   const existeDeja = base.prepare(
     "SELECT 1 FROM rappels WHERE module_id = ?"
   );
+  // On prépare aussi la ligne de suivi "contenus" pour le type rappel.
+  // Un nouveau rappel importé doit apparaître en "brouillon" (jamais publié
+  // automatiquement). On ne touche pas à un rappel déjà publié.
+  const creerSuiviRappel = base.prepare(
+    `INSERT OR IGNORE INTO contenus (module_id, type, statut)
+     VALUES (?, 'rappel', 'brouillon')`
+  );
+  const passerEnBrouillon = base.prepare(
+    `UPDATE contenus SET statut = 'brouillon'
+     WHERE module_id = ? AND type = 'rappel' AND statut = 'vide'`
+  );
 
   let importes = 0;
   let ignores = 0;
@@ -124,11 +135,21 @@ function importerRappels(base, cheminSource) {
         return;
       }
       const module = candidats[0];
+      // On crée la ligne de suivi si elle manque. On met "brouillon" par
+      // défaut : un rappel importé ne doit jamais être publié automatiquement.
+      creerSuiviRappel.run(module.id);
+
       if (existeDeja.get(module.id)) {
-        ignores += 1; // Le contenu est déjà en base : on ne l'écrase pas.
+        // Le texte est déjà en base : on ne l'écrase pas. Mais si le suivi est
+        // resté "vide" (ancien bug), on le passe en brouillon sans toucher aux
+        // rappels déjà publiés.
+        passerEnBrouillon.run(module.id);
+        ignores += 1;
         return;
       }
       enregistrer.run(module.id, bloc.titreComplet, bloc.contenuHtml);
+      // Le contenu vient d'être importé : il doit être visible en brouillon.
+      passerEnBrouillon.run(module.id);
       importes += 1;
     });
   });

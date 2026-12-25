@@ -14,8 +14,10 @@ site, et comment le rendre visible aux étudiants.
    l'administrateur qui clique sur « Publier » dans `admin.html`.
 4. **On garde le format existant.** Les fichiers JSON et Markdown sont déjà
    utilisés : on n'en invente pas un nouveau.
-5. **On ne touche pas aux 8 rappels déjà importés.** Leur texte est figé dans la
-   base ; l'import ne l'écrase pas.
+5. **On ne touche pas aux rappels déjà importés.** Les 8 premiers sont figés en
+   base et l'import ne les écrase jamais ; le pilote payant
+   `environnement-mobile / plateformes-os-mobiles` est en brouillon non publié
+   (voir `relecture-rappels-payants.md`).
 
 ## Où sont les fichiers
 
@@ -24,9 +26,10 @@ public/quiz-contenu/content/_index.json          # liste des 8 matières
 public/quiz-contenu/content/<matiere>/_matiere.json
 public/quiz-contenu/content/<matiere>/<module>.quiz.json   # 37 fichiers
 public/quiz-contenu/content/<matiere>/<module>.td.json     # 32 + 5 gabarits vides
-donnees/rappels-source.html                       # source HTML des 8 rappels
-donnees/rappels-a-rediger.md                      # 29 gabarits vides (uns seulement)
-relecture-8-rappels-gratuits.md                   # relecture des 8 rappels existants
+donnees/rappels-source.html                       # source HTML des rappels (8 gratuits + pilote payant)
+donnees/rappels-a-rediger.md                      # gabarits vides des modules non rédigés
+relecture-8-rappels-gratuits.md                   # relecture des 8 rappels gratuits
+relecture-rappels-payants.md                      # relecture du pilote payant (corrections, à vérifier, conflits)
 RAPPORT_CONTENU.md                                # inventaire et conformité
 ```
 
@@ -130,19 +133,25 @@ format ci-dessus si le support est retrouvé.
 
 ## Ajouter un rappel de cours
 
-Les 8 rappels gratuits sont déjà dans `donnees/rappels-source.html`. Pour en
-ajouter un nouveau :
+Les 8 rappels gratuits et le pilote payant `Environnement mobile — Plateformes
+et systèmes d'exploitation mobiles` sont déjà dans `donnees/rappels-source.html`.
+Pour en ajouter un nouveau :
 
 1. Remplir une fiche vide de `donnees/rappels-a-rediger.md` avec le même plan :
    `Objectifs`, sections numérotées, `À retenir`, `Pièges fréquents`,
-   `Pour s'entraîner`. Ne rien inventer.
+   `Pour s'entraîner`. Ne rien inventer ; le support PDF est la source.
 2. Reporter ce contenu dans `donnees/rappels-source.html` en respectant
    exactement l'indentation et la structure :
    `<div class="rappel">`, `<details id="rappel-...">`, `<summary>Matière — Titre du module</summary>`,
    puis le cours dans un second `<div class="rappel">`.
-3. Le titre après le tiret doit être **exactement** le titre du module en base,
+3. Corriger les erreurs du cours avec un encadré visible
+   `⚠️ Correction. Le cours UNCHK indique X. En réalité : Y.` ; actualiser les
+   chiffres/dates/versions seulement avec une source officielle vérifiée. Si une
+   source officielle manque, rester neutre et l'indiquer dans
+   `relecture-rappels-payants.md` (affirmation, extrait, source, date, confiance).
+4. Le titre après le tiret doit être **exactement** le titre du module en base,
    sinon l'import ne trouve pas le module.
-4. Lancer les scripts dans l'ordre :
+5. Lancer les scripts dans l'ordre :
 
 ```bash
 npm run init-contenu
@@ -152,7 +161,8 @@ npm run importer-contenu
 
 `importer-rappels` ignore les modules qui ont déjà une fiche. `importer-contenu`
 ne change jamais le texte des rappels : il crée seulement la ligne de suivi avec
-le statut `brouillon`.
+le statut `brouillon`. L'admin publie ensuite depuis `admin.html` ; un rappel non
+publié n'est pas visible côté étudiant.
 
 ## Commandes utiles
 
@@ -182,6 +192,7 @@ Ouvrir `admin.html`, puis la section **Suivi des contenus** :
 - **Tout publier** ne traite que les contenus complets et non verrouillés ;
 - **Verrouiller** empêche le prochain import d'écraser une correction manuelle.
 
-Les 8 rappels existants sont marqués `publie` lors du premier import pour
-refléter leur comportement actuel. Aucun nouveau contenu n'est publié sans
-clic de l'administrateur.
+Les 8 rappels gratuits existants sont marqués `publie` lors du premier import
+pour refléter leur comportement actuel. Les nouveaux rappels (dont le pilote
+payant `plateformes-os-mobiles`) restent en `brouillon`/non publiés tant que
+l'administrateur ne clique pas sur « Publier ».

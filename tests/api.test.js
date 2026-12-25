@@ -71,6 +71,15 @@ test.before(async () => {
   assert.equal(importation.importes, 2);
   assert.deepEqual(importation.erreurs, []);
 
+  // L'import laisse les rappels en brouillon : ici on publie les deux fiches
+  // comme le ferait l'admin, pour tester les règles d'accès de l'API.
+  base
+    .prepare(
+      `UPDATE contenus SET statut = 'publie'
+       WHERE type = 'rappel' AND module_id IN (?, ?)`
+    )
+    .run(offert.id, payant.id);
+
   rappelOffertId = base
     .prepare("SELECT id FROM rappels WHERE module_id = ?")
     .get(offert.id).id;
